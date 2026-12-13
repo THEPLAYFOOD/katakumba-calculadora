@@ -1,141 +1,206 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Katakumba Print | Calculadora</title>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katakumba Calculadora: by Gabriel Melo</title>
+<meta name="claude:search" content="Katakumba Calculadora, de Gabriel Melo: calculadora online para quem vende peças impressas em 3D. Aceita várias peças por impressão e vários filamentos, para impressoras multicoloridas. Calcula energia, desgaste da máquina, mão de obra, embalagem, taxas e margem, mostra o preço de venda por peça e um detalhamento completo da produção. Visual com camadas empilhadas como uma peça impressa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#0b0a0a;--surface:#151313;--surface-2:#1d1918;--line:#382522;
- --text:#f5eee5;--muted:#b9aaa0;--red:#e13c25;--red-dark:#8f2018;
- --gold:#e9c9a1;--green:#254b35;--green-text:#c9f0d2;
- --shadow:0 18px 50px #0008;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#45160f 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.topline{height:4px;background:linear-gradient(90deg,#5d160f,var(--red),#ff9b58,var(--red),#5d160f)}
-header{position:relative;overflow:hidden;border-bottom:1px solid #4a211b;background:linear-gradient(120deg,#100d0d 0%,#1b100f 55%,#090909 100%)}
-header:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#090909cc 0%,#09090988 45%,#09090912 100%)}
-.hero{max-width:1180px;margin:auto;padding:36px 22px 38px;min-height:265px;display:flex;align-items:center;position:relative;z-index:1}
-.hero-copy{max-width:600px;position:relative;z-index:2}
-.brand-kicker{display:inline-flex;align-items:center;gap:9px;color:#ff8a6c;text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:800}
-.brand-kicker:before{content:"";width:26px;height:2px;background:var(--red)}
-h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.02;margin:14px 0 12px;font-weight:900}
-h1 span{color:var(--red)}
-.hero p{color:#d2c2b7;font-size:16px;max-width:520px;margin:0}
-.hero-logo{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(49%,530px);height:250px;object-fit:contain;opacity:.9;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 0%,#000 22%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
-main{max-width:1180px;margin:0 auto;padding:26px 22px 44px}
-.intro-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
-.section-label{color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
-.intro-row h2{font-size:22px;margin:4px 0 0;letter-spacing:-.02em}
-.status{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #3b312c;background:#171514;border-radius:999px;color:#d7c9bd;font-size:12px;white-space:nowrap}
-.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#66c781;box-shadow:0 0 12px #66c78188}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:6px;border:1px solid #342321;border-radius:14px;background:#100e0e}
-button{padding:11px 15px;border:1px solid transparent;border-radius:10px;background:#211b1a;color:#d7c9c0;font-weight:750;transition:background .2s,border-color .2s,transform .2s}
-button:hover{border-color:#6a3027;background:#2b1c19}
-button:active{transform:translateY(1px)}
-.tabs button.active{background:linear-gradient(135deg,#e64a2d,#a5251a);color:#fff;border-color:#f06a4d;box-shadow:0 5px 18px #c02b1c35}
-.card{background:linear-gradient(145deg,#191615,#131111);border:1px solid #362724;padding:21px;border-radius:16px;margin:13px 0;box-shadow:var(--shadow)}
-.card h2{font-size:19px;letter-spacing:-.02em;margin:0 0 7px}
-.card h2:before{content:"";display:inline-block;width:4px;height:18px;background:var(--red);border-radius:4px;margin-right:10px;vertical-align:-3px}
-.card h3{margin:20px 0 8px}
-.card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:15px}
-.card-head p{margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-label{display:block;font-size:12px;margin-bottom:6px;color:#c5b4a8;font-weight:650}
-input{width:100%;padding:11px 12px;border:1px solid #493a35;border-radius:9px;background:#0d0c0c;color:#fff;font-variant-numeric:tabular-nums;outline:none;transition:border-color .2s,box-shadow .2s}
-input:focus{border-color:#e45338;box-shadow:0 0 0 3px #e4533826}
-input.edit{background:#211a18;border-color:#5a342c}
-.hint{font-size:12px;color:#9f9188;margin:13px 0 0}
-table{border-collapse:collapse;width:100%;min-width:650px}
-td,th{padding:12px 11px;border-bottom:1px solid #302725;text-align:left;vertical-align:middle}
-th{background:#241a18;color:#e8c6b0;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:800}
-td{color:#e8ded6;font-size:13px}
-td input{min-width:85px;padding:9px}
-tbody tr:hover{background:#ffffff05}
-.scroll{overflow:auto;border:1px solid #302725;border-radius:10px}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px;margin-top:16px}
-.metric{background:#211a18;border:1px solid #3c2b26;border-radius:12px;padding:15px;min-height:86px;color:#c5b3a8;font-size:12px}
-.metric b{display:block;font-size:21px;margin-top:7px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
-.metric.good{background:linear-gradient(145deg,#1e3327,#17231c);border-color:#345440;color:#b8d7c0}
-.metric.good b{color:var(--green-text)}
-.negative{color:#ff7e70!important}
-.panel{display:none;animation:rise .25s ease}
-.panel.show{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-button.secondary{background:#211a18;border-color:#49312a}
-button.danger{background:transparent;border-color:#6b3028;color:#f18d7b}
-footer{border-top:1px solid #342321;background:#0b0909;text-align:center;color:#918078;padding:24px 18px;font-size:12px}
-footer strong{color:#d9bba8;letter-spacing:.08em}
-.footer-mark{color:var(--red);padding:0 5px}
-@media(max-width:700px){
- .hero{padding:30px 20px 34px;min-height:300px;align-items:flex-start}
- .hero-copy{max-width:100%}
- .hero p{max-width:460px}
- .hero-logo{width:100%;height:180px;right:-10%;top:auto;bottom:-25px;transform:none;opacity:.3;mask-image:linear-gradient(90deg,transparent,#000 20%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%)}
- main{padding:22px 13px 32px}
- .intro-row{align-items:flex-start;flex-direction:column}
- .card{padding:16px;border-radius:13px}
- .card-head{display:block}
- .tabs{display:grid;grid-template-columns:1fr}
- .tabs button{width:100%;text-align:left}
- .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
- .metric{padding:12px}
- .metric b{font-size:17px}
-}
-@media(max-width:390px){.metrics{grid-template-columns:1fr}.hero h1{font-size:35px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+:root{--bg:#f6f1ee;--surface:#fff;--ink:#140c0a;--mute:#6b5a55;--line:#eadbd5;--accent:#dc2626;--accent-ink:#fff;--field:#faf4f1;
+--c-mat:#dc2626;--c-en:#f97316;--c-maq:#7f1d1d;--c-mo:#ea580c;--c-ext:#78716c;--c-fal:#c2410c;--c-tax:#a8a29e;--c-luc:#171717;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--surface:#151110;--ink:#f5ece8;--mute:#b3a39c;--line:#2e2320;--accent:#ff3b30;--accent-ink:#fff;--field:#1d1614;--c-mat:#ff3b30;--c-en:#ff9f1c;--c-maq:#a31515;--c-mo:#ff6a00;--c-ext:#8a7a73;--c-fal:#d9480f;--c-tax:#5b4a45;--c-luc:#f5ece8}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--surface:#151110;--ink:#f5ece8;--mute:#b3a39c;--line:#2e2320;--accent:#ff3b30;--accent-ink:#fff;--field:#1d1614;--c-mat:#ff3b30;--c-en:#ff9f1c;--c-maq:#a31515;--c-mo:#ff6a00;--c-ext:#8a7a73;--c-fal:#d9480f;--c-tax:#5b4a45;--c-luc:#f5ece8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 120px}
+header{position:relative;overflow:hidden;background:#0a0a0a;color:#fff;border:1px solid #2e2320;border-radius:22px;padding:30px 26px 36px;margin-bottom:24px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#e5231b 0 36px,#ff7a00 36px 72px)}
+header h1{font:800 clamp(32px,6vw,56px)/1 var(--display);letter-spacing:-.02em;margin:0 0 6px;color:#fff}
+header .by{color:#ff7a00;font:700 16px var(--display);margin:0 0 16px}
+header p{margin:0;color:#d4c8c3;max-width:56ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.card h2{font:700 18px/1.2 var(--display);margin:0 0 4px}
+.card .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.f{display:flex;align-items:center;margin-top:5px;background:var(--field);border:1px solid var(--line);border-radius:10px;transition:border-color .15s,box-shadow .15s}
+.f:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.f input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 17px var(--body);padding:10px 12px;outline:0}
+.f span{padding-right:12px;color:var(--mute);font-size:13px;white-space:nowrap}
+.fil{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 40px;gap:10px;align-items:end;margin-bottom:12px}
+.rm{height:44px;border:1px solid var(--line);background:var(--field);color:var(--mute);border-radius:10px;font-size:20px;cursor:pointer}
+.rm:hover{color:#c0262b;border-color:#c0262b}
+.btn{border:1.5px dashed var(--accent);background:transparent;color:var(--accent);font:700 14px var(--body);border-radius:999px;padding:9px 16px;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.rm:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details.card summary{cursor:pointer;font:700 18px var(--display);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";font-size:22px;color:var(--accent)}
+details.card[open] summary::after{content:"−"}
+details.card[open] summary{margin-bottom:14px}
+.result{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;overflow:hidden}
+.result .lbl{color:var(--mute);font-size:14px}
+.price{font:800 clamp(44px,7vw,60px)/1 var(--display);letter-spacing:-.03em;margin:4px 0 2px;color:var(--accent)}
+.name{font-size:14px;color:var(--mute);margin:0 0 16px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stats div{background:var(--field);border-radius:12px;padding:10px}
+.stats b{display:block;font:700 16px var(--display)}
+.stats small{color:var(--mute);font-size:12px}
+.viz{display:flex;gap:16px;align-items:stretch}
+.stack{width:92px;height:300px;display:flex;flex-direction:column-reverse;gap:2px;flex:none;border-radius:6px;overflow:hidden}
+.band{min-height:5px;position:relative;transition:flex-grow .45s cubic-bezier(.3,.7,.2,1)}
+.band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.32) 0 1px,transparent 1px 4px)}
+.legend{flex:1;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:4px;font-size:14px}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend i,.dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.legend em{font-style:normal;margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.legend s{text-decoration:none;color:var(--mute);width:42px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.warn{background:color-mix(in srgb,#e5484d 14%,transparent);color:#c0262b;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.warn[hidden]{display:none}
+:root[data-theme="dark"] .warn{color:#ff8b8f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn{color:#ff8b8f}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tab{border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 14px var(--body);border-radius:999px;padding:8px 14px;cursor:pointer}.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}.tab:focus-visible,.sm:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.fee{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) 130px 40px;gap:10px;align-items:end;margin-bottom:12px}.fee select{width:100%;margin-top:5px;height:44px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;font:500 16px var(--body);padding:0 8px}.sm{border:0;background:transparent;color:var(--mute);font:500 13px var(--body);text-decoration:underline;cursor:pointer;margin-left:8px}.cmp{font:700 18px var(--display);margin:26px 0 8px}
+.det{margin-top:8px}
+.det h2{font:800 clamp(24px,4vw,34px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+.kpis div{background:var(--field);border-radius:12px;padding:12px}
+.kpis b{display:block;font:700 20px var(--display)}
+.kpis small{color:var(--mute);font-size:12px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:right;font-weight:700;color:var(--mute);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl th:nth-child(2){text-align:left}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+.tbl td:first-child,.tbl td:nth-child(2){text-align:left}
+.tbl td:nth-child(2){color:var(--mute)}
+.tbl td:first-child .dot{margin-right:8px}
+.tbl tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.tbl tr.big td{font:800 17px var(--display);color:var(--accent)}
+.bar{display:none}
+.foot{color:var(--mute);font-size:13px;margin-top:8px}
+@media (max-width:860px){
+.grid{grid-template-columns:1fr}.result{position:static}
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;background:var(--surface);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar b{font:800 26px var(--display);color:var(--accent)}.bar small{color:var(--mute);display:block;font-size:12px}
+.bar a{color:var(--accent-ink);background:var(--accent);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;font-size:14px}}
+@media (max-width:560px){.fee{grid-template-columns:1fr 130px 40px}.fee label:first-child{grid-column:1/-1}.fil{grid-template-columns:1fr 1fr 40px}.fil label:first-child{grid-column:1/-1}.fil .rm{grid-column:3;grid-row:2}}
+@media (prefers-reduced-motion:reduce){.band,.f{transition:none}}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 </style>
-<div class="topline"></div>
+</head>
+<body>
+<div class="wrap">
 <header>
- <div class="hero">
-  <div class="hero-copy">
-   <div class="brand-kicker">Katakumba Print · Oficina 3D</div>
-   <h1>Transforme filamento<br>em <span>lucro.</span></h1>
-   <p>Calcule custos reais, simule preços nos marketplaces e descubra quando sua impressora se paga.</p>
-  </div>
-  <img class="hero-logo" src="katakumba-logo.png" alt="Logo Katakumba com caveira encapuzada">
- </div>
+<h1>Katakumba Calculadora</h1>
+<div class="by">by Gabriel Melo</div>
+<p>Some filamentos, energia, desgaste da impressora, seu tempo e as taxas de venda. O preço sugerido já garante a margem de lucro que você escolher.</p>
 </header>
+<div class="grid">
 <main>
- <div class="intro-row">
-  <div><div class="section-label">Painel de controle</div><h2>Calculadora de impressão 3D</h2></div>
-  <div class="status">Cálculos locais · Sem backend</div>
- </div>
-<div class="tabs"><button class="active" data-tab="custos">01&nbsp; · &nbsp;Custos de impressão</button><button data-tab="market">02&nbsp; · &nbsp;Marketplaces</button><button data-tab="retorno">03&nbsp; · &nbsp;Retorno do investimento</button></div>
-<section id="custos" class="panel show"><div class="card"><div class="card-head"><div><h2>Dados da impressão</h2><p class="hint">Ajuste os parâmetros para calcular o custo de cada lote.</p></div></div><div class="grid" id="fields"></div><p class="hint">Campos amarelos são editáveis. Aceita vírgula ou ponto nos decimais. Valores ficam salvos neste navegador.</p></div>
-<div class="card"><div class="card-head"><div><h2>Filamentos usados no lote</h2><p class="hint">Informe o preço por quilo e o consumo total de cada material.</p></div></div><div class="scroll"><table><thead><tr><th>Material</th><th>Preço/kg (R$)</th><th>Consumo total do lote (g)</th><th>Custo do lote</th></tr></thead><tbody id="filaments"></tbody></table></div></div>
-<div class="card"><div class="card-head"><div><h2>Resumo automático</h2><p class="hint">Os valores são atualizados enquanto você edita os campos.</p></div></div><div class="metrics" id="summary"></div><p class="hint">Manutenção, outros custos e mão de obra são por lote; embalagem é por peça. A depreciação é proporcional às horas de impressão.</p></div></section>
-<section id="market" class="panel"><div class="card"><h2>Preço e lucro por marketplace</h2><p class="hint">Taxas iniciais ilustrativas e editáveis. Confirme as tarifas atuais da sua conta.</p><div class="scroll"><table><thead><tr><th>Plataforma</th><th>Comissão %</th><th>Taxa fixa R$</th><th>Preço sugerido</th><th>Lucro/peça</th><th>Lucro/lote</th></tr></thead><tbody id="platforms"></tbody></table></div><p class="hint">Imposto vem da aba de custos. Não inclui frete subsidiado, anúncios, afiliados, cupons, devoluções, falhas ou mensalidades.</p></div></section>
-<section id="retorno" class="panel"><div class="card"><h2>Retorno do investimento</h2><p>Investimento: <b id="investment"></b></p><div class="scroll"><table><thead><tr><th>Marketplace</th><th>Lucro líquido/peça</th><th>Peças para recuperar investimento</th></tr></thead><tbody id="payback"></tbody></table></div></div></section>
-<div class="action-row"><button class="secondary" id="csv">↓ &nbsp;Exportar resumo CSV</button><button class="danger" id="reset">Restaurar valores iniciais</button></div></main><footer>Katakumba Print · Calculadora estática · Sem backend</footer>
+<div class="card"><h2>Produto e quantidade</h2><p class="sub">Informe quantas peças saem de uma única impressão. Os custos da impressão são divididos entre elas.</p><div class="row" id="g-prod"></div></div>
+<div class="card"><h2>Filamentos da impressão</h2><p class="sub">Use o peso total gasto em todas as peças. Impressora multicolor? Adicione uma linha por cor e inclua a torre de purga.</p><div id="fil"></div><button type="button" class="btn" id="addfil">+ Adicionar filamento</button></div>
+<div class="card"><h2>Tempo de impressão</h2><p class="sub">Tempo total da impressão inteira, segundo o fatiador.</p><div class="row" id="g-tempo"></div></div>
+<div class="card"><h2>Mão de obra e extras</h2><p class="sub">Acabamento e embalagem são por peça e multiplicados pela quantidade. Outros custos valem para a impressão toda.</p><div class="row" id="g-ext"></div></div>
+<div class="card"><h2>Onde você vende</h2><p class="sub">Crie um marketplace para cada canal de venda e some quantas taxas ele cobrar. Dê o nome que quiser.</p><div class="tabs" id="tabs"></div><div id="mkedit"></div></div>
+<div class="card"><h2>Margem e impostos</h2><p class="sub">Em porcentagem do preço de venda. MEI: deixe impostos em 0%.</p><div class="row" id="g-preco"></div></div>
+<details class="card"><summary>Sua impressora e seu negócio</summary><p class="sub">Preencha uma vez: ficam salvos neste navegador.</p><div class="row" id="g-cfg"></div></details>
+<p class="foot">Desgaste por hora = valor da impressora ÷ vida útil + manutenção anual ÷ horas impressas no ano.</p>
+</main>
+<aside class="result" id="res" aria-live="polite">
+<div class="lbl">Preço de venda por peça</div>
+<div class="price" id="price">R$ 0,00</div>
+<p class="name" id="pname"></p>
+<div class="warn" id="warn" hidden>Margem, taxas e impostos somam 100% ou mais. Reduza algum deles para calcular o preço.</div>
+<div class="stats">
+<div><b id="s-cost">-</b><small>Custo por peça</small></div>
+<div><b id="s-profit">-</b><small>Lucro por peça</small></div>
+<div><b id="s-be">-</b><small>Preço mínimo</small></div>
+</div>
+<div class="viz"><div class="stack" id="stack" role="img" aria-label="Composição do preço por peça em camadas"></div><div class="legend" id="legend"></div></div>
+</aside>
+</div>
+<section class="card det" id="det">
+<h2>Detalhamento da produção</h2>
+<p class="sub" id="dsub"></p>
+<div class="kpis" id="kpis"></div>
+<div class="scroll"><table class="tbl"><thead><tr><th>Item</th><th>Detalhe</th><th>Impressão inteira</th><th>Por peça</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h3 class="cmp">Comparar marketplaces</h3><div class="scroll"><table class="tbl"><thead><tr><th>Marketplace</th><th>Taxas</th><th>Preço por peça</th><th>Lucro por peça</th></tr></thead><tbody id="tc"></tbody></table></div>
+</section>
+</div>
+<div class="bar"><div><small>Preço por peça</small><b id="bprice">R$ 0,00</b></div><a href="#det">Ver detalhamento</a></div>
 <script>
-const defs={qty:"4",hours:"5",watts:"100",kwh:"0,95",printer:"4700",life:"5000",maintenance:"1,00",packaging:"0,50",other:"0,00",labor:"0,00",margin:"80",tax:"0"};
-const labels={qty:"Peças por impressão",hours:"Tempo total do lote (horas)",watts:"Potência média (W)",kwh:"Energia (R$/kWh)",printer:"Valor da impressora (R$)",life:"Vida útil (horas)",maintenance:"Manutenção por lote (R$)",packaging:"Embalagem por peça (R$)",other:"Outros custos por lote (R$)",labor:"Mão de obra por lote (R$)",margin:"Margem sobre custo (%)",tax:"Impostos sobre venda (%)"};
-const filDefs=[["PLA","80","200"],["PETG","95","0"],["Filamento 3","0","0"],["Filamento 4","0","0"]];
-const platDefs=[["Shopee","20","4"],["Mercado Livre","14","0"],["Amazon","15","0"],["TikTok Shop","10","4"]];
-const $=x=>document.getElementById(x), n=x=>{let s=String(x??"").trim().replace(/\s/g,"");if(s.includes(",")&&s.includes("."))s=s.lastIndexOf(",")>s.lastIndexOf(".")?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");else s=s.replace(",",".");let v=Number(s);return Number.isFinite(v)?v:0}, money=x=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number.isFinite(x)?x:0), val=id=>n($(id).value);
-$("fields").innerHTML=Object.entries(defs).map(([id,v])=>`<div><label for="${id}">${labels[id]}</label><input class="edit" id="${id}" inputmode="decimal" value="${v}"></div>`).join("");
-$("filaments").innerHTML=filDefs.map((f,i)=>`<tr><td><input class="edit fn" value="${f[0]}"></td><td><input class="edit fp" inputmode="decimal" value="${f[1]}"></td><td><input class="edit fg" inputmode="decimal" value="${f[2]}"></td><td id="fc${i}">—</td></tr>`).join("");
-$("platforms").innerHTML=platDefs.map((p,i)=>`<tr><td>${p[0]}</td><td><input class="edit pf" inputmode="decimal" value="${p[1]}"></td><td><input class="edit px" inputmode="decimal" value="${p[2]}"></td><td id="price${i}">—</td><td id="profit${i}">—</td><td id="batch${i}">—</td></tr>`).join("");
-$("payback").innerHTML=platDefs.map((p,i)=>`<tr><td>${p[0]}</td><td id="rp${i}">—</td><td id="ru${i}">—</td></tr>`).join("");
-let result={};
-function calc(){let qty=Math.max(1,val("qty")),h=Math.max(0,val("hours")),printer=Math.max(0,val("printer")),life=val("life");
-let fil=0;[...$("filaments").rows].forEach((tr,i)=>{let cost=Math.max(0,n(tr.querySelector(".fp").value))*Math.max(0,n(tr.querySelector(".fg").value))/1000;fil+=cost;$("fc"+i).textContent=money(cost)});
-let energy=Math.max(0,val("watts"))/1000*h*Math.max(0,val("kwh")),dep=life>0?printer/life*h:0;
-let batch=fil+energy+dep+Math.max(0,val("maintenance"))+Math.max(0,val("other"))+Math.max(0,val("labor")),prod=batch/qty,unit=prod+Math.max(0,val("packaging")),base=unit*(1+Math.max(0,val("margin"))/100);
-let metrics=[["Filamento no lote",fil],["Energia no lote",energy],["Depreciação no lote",dep],["Custo total do lote",batch],["Produção por peça",prod],["Custo por peça com embalagem",unit],["Preço-alvo antes das taxas",base]];
-$("summary").innerHTML=metrics.map((x,i)=>`<div class="metric ${i>4?"good":""}">${x[0]}<b>${money(x[1])}</b></div>`).join("");$("investment").textContent=money(printer);
-let markets=[];[...$("platforms").rows].forEach((tr,i)=>{let fee=Math.max(0,n(tr.querySelector(".pf").value))/100,fixed=Math.max(0,n(tr.querySelector(".px").value)),tax=Math.max(0,val("tax"))/100,d=1-fee-tax,price=d>0?(unit+fixed)/d:0,profit=price*d-fixed-unit;markets.push({price,profit});$("price"+i).textContent=money(price);$("profit"+i).textContent=money(profit);$("batch"+i).textContent=money(profit*qty);$("profit"+i).classList.toggle("negative",profit<0);$("rp"+i).textContent=money(profit);$("ru"+i).textContent=profit>0?Math.ceil(printer/profit).toLocaleString("pt-BR"):"Sem lucro positivo"});
-result={qty,printer,fil,energy,dep,batch,prod,unit,base,markets};
-try{localStorage.setItem("katakumbaCalc",JSON.stringify(state()))}catch(e){}
-}
-function state(){return {fields:Object.fromEntries(Object.keys(defs).map(k=>[k,$(k).value])),fil:[...$("filaments").rows].map(t=>[t.querySelector(".fn").value,t.querySelector(".fp").value,t.querySelector(".fg").value]),plat:[...$("platforms").rows].map(t=>[t.querySelector(".pf").value,t.querySelector(".px").value])}}
-try{let s=JSON.parse(localStorage.getItem("katakumbaCalc"));if(s){Object.entries(s.fields||{}).forEach(([k,v])=>{if($(k))$(k).value=v});(s.fil||[]).forEach((a,i)=>{let t=$("filaments").rows[i];if(t){t.querySelector(".fn").value=a[0];t.querySelector(".fp").value=a[1];t.querySelector(".fg").value=a[2]}});(s.plat||[]).forEach((a,i)=>{let t=$("platforms").rows[i];if(t){t.querySelector(".pf").value=a[0];t.querySelector(".px").value=a[1]}})}}catch(e){}
-document.addEventListener("input",e=>{if(e.target.tagName==="INPUT")calc()});
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("show",x.id===b.dataset.tab))});
-$("reset").onclick=()=>{localStorage.removeItem("katakumbaCalc");location.reload()};
-$("csv").onclick=()=>{let rows=[["Item","Valor"],["Filamento lote",result.fil],["Energia lote",result.energy],["Depreciacao lote",result.dep],["Custo lote",result.batch],["Custo unidade",result.unit],["Preco base",result.base],[],["Marketplace","Preco","Lucro unidade"]];result.markets.forEach((x,i)=>rows.push([platDefs[i][0],x.price,x.profit]));let blob=new Blob(["\ufeff"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download="katakumba-resumo.csv";a.click();URL.revokeObjectURL(u)};
-calc();
+var F=[["g-prod","nome","Nome da peça","","Vaso geométrico","text",0],["g-prod","qtd","Peças nesta impressão","un",1],
+["g-tempo","horas","Horas","h",4],["g-tempo","min","Minutos","min",30],
+["g-ext","pos","Acabamento por peça","min",15],["g-ext","emb","Embalagem por peça","R$",2.5],["g-ext","outros","Outros custos da impressão","R$",0],
+["g-preco","margem","Margem de lucro","%",40],["g-preco","imp","Impostos","%",0],
+["g-cfg","tarifa","Tarifa de energia","R$/kWh",1,"number",1],["g-cfg","watts","Potência média","W",150,"number",1],
+["g-cfg","maquina","Valor da impressora","R$",2500,"number",1],["g-cfg","vida","Vida útil","h",5000,"number",1],
+["g-cfg","manut","Manutenção por ano","R$",300,"number",1],["g-cfg","hmes","Horas impressas por mês","h",150,"number",1],
+["g-cfg","hora","Sua hora de trabalho","R$/h",20,"number",1],["g-cfg","falhas","Reserva para falhas","%",10,"number",1]];
+var saved={};try{saved=JSON.parse(localStorage.getItem("cfg3d")||"{}")}catch(e){}
+F.forEach(function(f){var d=document.getElementById(f[0]),v=(f[6]&&saved[f[1]]!==undefined)?saved[f[1]]:f[4],t=f[5]||"number";
+d.insertAdjacentHTML("beforeend",'<label>'+f[2]+'<div class="f"><input id="'+f[1]+'" type="'+t+'" '+(t==="number"?'step="any" min="0" inputmode="decimal"':'')+' value="'+v+'" data-cfg="'+(f[6]||0)+'">'+(f[3]?'<span>'+f[3]+'</span>':'')+'</div></label>')});
+var $=function(i){return document.getElementById(i)},N=function(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0};
+var money=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}),R=function(v){return money.format(v)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var T=function(h){var m=Math.round(h*60);return Math.floor(m/60)+"h "+("0"+(m%60)).slice(-2)+"min"};
+var fil=[{n:"Filamento 1",p:110,g:85}];
+var mks=[{n:"Shopee",fees:[{n:"Comissão",t:"%",v:14},{n:"Taxa de transação",t:"%",v:2},{n:"Taxa fixa por item",t:"R$",v:3}]},{n:"Venda direta",fees:[]}],sel=0;
+try{var sm=JSON.parse(localStorage.getItem("mk3d")||"null");if(sm&&sm.length){mks=sm}}catch(e){}
+var saveMk=function(){try{localStorage.setItem("mk3d",JSON.stringify(mks))}catch(e){}};
+function drawMk(){var m=mks[sel];
+$("tabs").innerHTML=mks.map(function(x,i){return '<button type="button" class="tab" id="tab'+i+'" data-tab="'+i+'" aria-pressed="'+(i===sel)+'">'+esc(x.n||"Sem nome")+'</button>'}).join("")+'<button type="button" class="btn" id="addmk">+ Novo marketplace</button>';
+$("mkedit").innerHTML='<label>Nome do marketplace<div class="f"><input type="text" data-mn="1" value="'+esc(m.n)+'"></div></label><p class="sub" style="margin:14px 0 8px">Taxas cobradas por este marketplace</p>'+(m.fees.length?'':'<p class="sub">Sem taxas: o preço não leva desconto de marketplace.</p>')+m.fees.map(function(f,j){return '<div class="fee"><label>Nome da taxa<div class="f"><input type="text" data-fj="'+j+'" data-k="n" value="'+esc(f.n)+'"></div></label><label>Valor<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-fj="'+j+'" data-k="v" value="'+f.v+'"></div></label><label>Cobra<select data-fj="'+j+'" data-k="t"><option value="%"'+(f.t==="%"?" selected":"")+'>% do preço</option><option value="R$"'+(f.t==="R$"?" selected":"")+'>R$ por venda</option></select></label><button type="button" class="rm" data-rf="'+j+'" aria-label="Remover taxa">×</button></div>'}).join("")+'<button type="button" class="btn" id="addfee">+ Adicionar taxa</button>'+(mks.length>1?'<button type="button" class="sm" id="rmmk">Excluir este marketplace</button>':'')}
+function P(m,cpp){var pct=0,fix=0;m.fees.forEach(function(f){if(f.t==="R$")fix+=f.v||0;else pct+=(f.v||0)/100});
+var imp=N("imp")/100,tax=pct+imp,rate=tax+N("margem")/100,ok=rate<1,pp=ok?(cpp+fix)/(1-rate):0;
+return{pct:pct,fix:fix,imp:imp,tax:tax,ok:ok,pp:pp,profit:ok?pp*N("margem")/100:0,be:tax<1?(cpp+fix)/(1-tax):0}}
+function drawFil(){$("fil").innerHTML=fil.map(function(f,i){return '<div class="fil"><label>Cor ou material<div class="f"><input type="text" data-i="'+i+'" data-k="n" value="'+esc(f.n)+'"></div></label><label>Preço<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-i="'+i+'" data-k="p" value="'+f.p+'"><span>R$/kg</span></div></label><label>Peso usado<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-i="'+i+'" data-k="g" value="'+f.g+'"><span>g</span></div></label>'+(fil.length>1?'<button type="button" class="rm" data-rm="'+i+'" aria-label="Remover filamento">×</button>':'<span></span>')+'</div>'}).join("")}
+function calc(){
+var q=Math.max(1,Math.round(N("qtd"))),fl=fil.map(function(f){return{n:f.n||"Filamento",g:f.g||0,p:f.p||0,c:(f.p||0)/1000*(f.g||0)}}),
+mat=fl.reduce(function(a,x){return a+x.c},0),gT=fl.reduce(function(a,x){return a+x.g},0),
+h=N("horas")+N("min")/60,kwh=h*N("watts")/1000,en=kwh*N("tarifa"),
+wr=N("maquina")/Math.max(N("vida"),1)+N("manut")/(Math.max(N("hmes"),1)*12),wear=h*wr,
+fal=(mat+en+wear)*N("falhas")/100,mo=q*N("pos")/60*N("hora"),emb=q*N("emb"),out=N("outros"),
+cost=mat+en+wear+fal+mo+emb+out,mk=mks[sel],pr=P(mk,cost/q),ok=pr.ok,
+pp=pr.pp,pl=pp*q,fees=pl*(pr.pct+pr.imp)+pr.fix*q,profL=pr.profit*q,be=pr.be;
+var L=[["Filamento",mat,"--c-mat"],["Energia",en,"--c-en"],["Desgaste da máquina",wear,"--c-maq"],["Mão de obra",mo,"--c-mo"],["Embalagem e extras",emb+out,"--c-ext"],["Reserva para falhas",fal,"--c-fal"]];
+if(ok){L.push(["Taxas e impostos",fees,"--c-tax"],["Lucro",profL,"--c-luc"])}
+var tot=L.reduce(function(a,x){return a+x[1]},0)||1;
+$("price").textContent=ok?R(pp):"-";$("bprice").textContent=ok?R(pp):"-";
+$("pname").textContent=($("nome").value||"Sua peça")+" ("+(mk.n||"marketplace")+")"+(q>1&&ok?", "+q+" peças = "+R(pl):"");$("warn").hidden=ok;
+$("s-cost").textContent=R(cost/q);$("s-profit").textContent=ok?R(profL/q):"-";$("s-be").textContent=R(be);
+$("stack").innerHTML=L.map(function(x){return '<div class="band" style="flex:'+Math.max(x[1],0.0001)+' 1 0;background:var('+x[2]+')" title="'+x[0]+'"></div>'}).join("");
+$("legend").innerHTML=L.map(function(x){return '<div><i style="background:var('+x[2]+')"></i>'+x[0]+'<em>'+R(x[1]/q)+'</em><s>'+(x[1]/tot*100).toFixed(0)+'%</s></div>'}).join("");
+$("dsub").textContent=($("nome").value||"Sua peça")+": "+q+(q>1?" peças impressas juntas":" peça por impressão")+", com "+fl.length+(fl.length>1?" filamentos.":" filamento.");
+var K=[["Peças na impressão",q],["Tempo da impressão",T(h)],["Tempo por peça",T(h/q)],["Filamento usado",gT.toFixed(0)+" g"],["Filamento por peça",(gT/q).toFixed(1)+" g"],["Faturamento",ok?R(pl):"-"],["Lucro da impressão",ok?R(profL):"-"]];
+$("kpis").innerHTML=K.map(function(k){return '<div><b>'+k[1]+'</b><small>'+k[0]+'</small></div>'}).join("");
+var rows=fl.map(function(x){return[x.n,x.g.toFixed(0)+" g a "+R(x.p)+"/kg",x.c,"--c-mat"]});
+rows.push(["Energia",kwh.toFixed(2).replace(".",",")+" kWh a "+R(N("tarifa")),en,"--c-en"],["Desgaste da máquina",T(h)+" a "+R(wr)+"/h",wear,"--c-maq"],["Mão de obra",q+" x "+N("pos")+" min a "+R(N("hora"))+"/h",mo,"--c-mo"],["Embalagem",q+" x "+R(N("emb")),emb,"--c-ext"],["Outros custos","Total da impressão",out,"--c-ext"],["Reserva para falhas",N("falhas")+"% sobre material, energia e máquina",fal,"--c-fal"]);
+var h2=rows.map(function(r){return '<tr><td><i class="dot" style="background:var('+r[3]+')"></i>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+R(r[2])+'</td><td>'+R(r[2]/q)+'</td></tr>'}).join("");
+h2+='<tr class="sum"><td colspan="2">Custo total de produção</td><td>'+R(cost)+'</td><td>'+R(cost/q)+'</td></tr>';
+if(ok){var tr=function(n,d,v){return '<tr><td><i class="dot" style="background:var(--c-tax)"></i>'+esc(n)+'</td><td>'+d+'</td><td>'+R(v*q)+'</td><td>'+R(v)+'</td></tr>'};mk.fees.forEach(function(f){h2+=f.t==="R$"?tr(f.n||"Taxa",R(f.v||0)+" por venda",f.v||0):tr(f.n||"Taxa",(f.v||0)+"% do preço",pp*(f.v||0)/100)});if(pr.imp>0)h2+=tr("Impostos",N("imp")+"% do preço",pp*pr.imp);h2+='<tr><td><i class="dot" style="background:var(--c-luc)"></i>Lucro</td><td>'+N("margem")+'% do preço</td><td>'+R(profL)+'</td><td>'+R(profL/q)+'</td></tr><tr class="big"><td colspan="2">Preço de venda</td><td>'+R(pl)+'</td><td>'+R(pp)+'</td></tr>'}
+$("tb").innerHTML=h2;
+$("tc").innerHTML=mks.map(function(m,i){var r=P(m,cost/q),d=[];m.fees.forEach(function(f){d.push(f.t==="R$"?R(f.v||0):(f.v||0)+"%")});return '<tr><td>'+(i===sel?'<i class="dot" style="background:var(--accent)"></i>':'')+esc(m.n||"Sem nome")+'</td><td>'+(d.join(" + ")||"sem taxas")+'</td><td>'+(r.ok?R(r.pp):"-")+'</td><td>'+(r.ok?R(r.profit):"-")+'</td></tr>'}).join("")}
+document.addEventListener("input",function(e){var t=e.target,d=t.dataset||{};
+if(d.i!==undefined){fil[+d.i][d.k]=d.k==="n"?t.value:(parseFloat(t.value)||0)}
+else if(d.mn){mks[sel].n=t.value;var tb=$("tab"+sel);if(tb)tb.textContent=t.value||"Sem nome";saveMk()}
+else if(d.fj!==undefined){mks[sel].fees[+d.fj][d.k]=d.k==="v"?(parseFloat(t.value)||0):t.value;saveMk()}
+else if(d.cfg==="1"){try{var o={};F.forEach(function(f){if(f[6])o[f[1]]=$(f[1]).value});localStorage.setItem("cfg3d",JSON.stringify(o))}catch(x){}}
+calc()});
+document.addEventListener("click",function(e){var t=e.target,b=t.closest("[data-rm]");if(b){fil.splice(+b.dataset.rm,1);drawFil();calc();return}
+b=t.closest("[data-tab]");if(b){sel=+b.dataset.tab;drawMk();calc();return}
+b=t.closest("[data-rf]");if(b){mks[sel].fees.splice(+b.dataset.rf,1);saveMk();drawMk();calc();return}
+if(t.id==="addmk"){mks.push({n:"Marketplace "+(mks.length+1),fees:[]});sel=mks.length-1;saveMk();drawMk();calc()}
+else if(t.id==="addfee"){mks[sel].fees.push({n:"Nova taxa",t:"%",v:0});saveMk();drawMk();calc()}
+else if(t.id==="rmmk"){mks.splice(sel,1);sel=0;saveMk();drawMk();calc()}});
+$("addfil").addEventListener("click",function(){fil.push({n:"Filamento "+(fil.length+1),p:fil[fil.length-1].p,g:0});drawFil();calc()});
+drawFil();drawMk();calc();
 </script>
-<footer><strong>KATAKUMBA PRINT</strong><span class="footer-mark">✦</span> Calculadora estática para impressão 3D<br>Seus dados ficam neste navegador. Nenhuma informação é enviada a um servidor.</footer>
+</body>
 </html>
