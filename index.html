@@ -66,6 +66,7 @@ details.card[open] summary{margin-bottom:14px}
 :root[data-theme="dark"] .warn{color:#ff8b8f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn{color:#ff8b8f}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tab{border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 14px var(--body);border-radius:999px;padding:8px 14px;cursor:pointer}.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}.tab:focus-visible,.sm:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.fee{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) 130px 40px;gap:10px;align-items:end;margin-bottom:12px}.fee select{width:100%;margin-top:5px;height:44px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;font:500 16px var(--body);padding:0 8px}.sm{border:0;background:transparent;color:var(--mute);font:500 13px var(--body);text-decoration:underline;cursor:pointer;margin-left:8px}.cmp{font:700 18px var(--display);margin:26px 0 8px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tier{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--field)}.tier.hl{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.tier h3{font:700 15px var(--display);margin:0}.tier .tp{font:800 32px/1.1 var(--display);margin:6px 0 2px;letter-spacing:-.02em}.tier small{display:block;opacity:.85;font-size:13px;margin-top:2px}.chk{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute)}.chk input{width:18px;height:18px;accent-color:var(--accent)}
 .det{margin-top:8px}
 .det h2{font:800 clamp(24px,4vw,34px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 6px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
@@ -108,7 +109,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 <div class="card"><h2>Tempo de impressão</h2><p class="sub">Tempo total da impressão inteira, segundo o fatiador.</p><div class="row" id="g-tempo"></div></div>
 <div class="card"><h2>Mão de obra e extras</h2><p class="sub">Acabamento e embalagem são por peça e multiplicados pela quantidade. Outros custos valem para a impressão toda.</p><div class="row" id="g-ext"></div></div>
 <div class="card"><h2>Onde você vende</h2><p class="sub">Crie um marketplace para cada canal de venda e some quantas taxas ele cobrar. Dê o nome que quiser.</p><div class="tabs" id="tabs"></div><div id="mkedit"></div></div>
-<div class="card"><h2>Margem e impostos</h2><p class="sub">Em porcentagem do preço de venda. MEI: deixe impostos em 0%.</p><div class="row" id="g-preco"></div></div>
+<div class="card"><h2>Margem e impostos</h2><p class="sub">Em porcentagem do preço de venda. Cada faixa de preço tem sua margem. MEI: deixe impostos em 0%.</p><div class="row" id="g-preco"></div><label class="chk"><input type="checkbox" id="mkall">Cobrar também as taxas do marketplace no revendedor e no atacado</label></div>
 <details class="card"><summary>Sua impressora e seu negócio</summary><p class="sub">Preencha uma vez: ficam salvos neste navegador.</p><div class="row" id="g-cfg"></div></details>
 <p class="foot">Desgaste por hora = valor da impressora ÷ vida útil + manutenção anual ÷ horas impressas no ano.</p>
 </main>
@@ -125,6 +126,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 <div class="viz"><div class="stack" id="stack" role="img" aria-label="Composição do preço por peça em camadas"></div><div class="legend" id="legend"></div></div>
 </aside>
 </div>
+<section class="card det" id="tiers"><h2>3 sugestões de preço</h2><p class="sub">Mesmo custo de produção, com margens diferentes para cada tipo de cliente. Ajuste as margens em Margem e impostos.</p><div class="tiers" id="tiers-grid"></div></section>
 <section class="card det" id="det">
 <h2>Detalhamento da produção</h2>
 <p class="sub" id="dsub"></p>
@@ -138,7 +140,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 var F=[["g-prod","nome","Nome da peça","","Vaso geométrico","text",0],["g-prod","qtd","Peças nesta impressão","un",1],
 ["g-tempo","horas","Horas","h",4],["g-tempo","min","Minutos","min",30],
 ["g-ext","pos","Acabamento por peça","min",15],["g-ext","emb","Embalagem por peça","R$",2.5],["g-ext","outros","Outros custos da impressão","R$",0],
-["g-preco","margem","Margem de lucro","%",40],["g-preco","imp","Impostos","%",0],
+["g-preco","margem","Margem venda normal","%",40],["g-preco","mrev","Margem do revendedor","%",25],["g-preco","mata","Margem do atacado","%",15],["g-preco","qata","Atacado a partir de","un",10],["g-preco","imp","Impostos","%",0],
 ["g-cfg","tarifa","Tarifa de energia","R$/kWh",1,"number",1],["g-cfg","watts","Potência média","W",150,"number",1],
 ["g-cfg","maquina","Valor da impressora","R$",2500,"number",1],["g-cfg","vida","Vida útil","h",5000,"number",1],
 ["g-cfg","manut","Manutenção por ano","R$",300,"number",1],["g-cfg","hmes","Horas impressas por mês","h",150,"number",1],
@@ -157,9 +159,9 @@ var saveMk=function(){try{localStorage.setItem("mk3d",JSON.stringify(mks))}catch
 function drawMk(){var m=mks[sel];
 $("tabs").innerHTML=mks.map(function(x,i){return '<button type="button" class="tab" id="tab'+i+'" data-tab="'+i+'" aria-pressed="'+(i===sel)+'">'+esc(x.n||"Sem nome")+'</button>'}).join("")+'<button type="button" class="btn" id="addmk">+ Novo marketplace</button>';
 $("mkedit").innerHTML='<label>Nome do marketplace<div class="f"><input type="text" data-mn="1" value="'+esc(m.n)+'"></div></label><p class="sub" style="margin:14px 0 8px">Taxas cobradas por este marketplace</p>'+(m.fees.length?'':'<p class="sub">Sem taxas: o preço não leva desconto de marketplace.</p>')+m.fees.map(function(f,j){return '<div class="fee"><label>Nome da taxa<div class="f"><input type="text" data-fj="'+j+'" data-k="n" value="'+esc(f.n)+'"></div></label><label>Valor<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-fj="'+j+'" data-k="v" value="'+f.v+'"></div></label><label>Cobra<select data-fj="'+j+'" data-k="t"><option value="%"'+(f.t==="%"?" selected":"")+'>% do preço</option><option value="R$"'+(f.t==="R$"?" selected":"")+'>R$ por venda</option></select></label><button type="button" class="rm" data-rf="'+j+'" aria-label="Remover taxa">×</button></div>'}).join("")+'<button type="button" class="btn" id="addfee">+ Adicionar taxa</button>'+(mks.length>1?'<button type="button" class="sm" id="rmmk">Excluir este marketplace</button>':'')}
-function P(m,cpp){var pct=0,fix=0;m.fees.forEach(function(f){if(f.t==="R$")fix+=f.v||0;else pct+=(f.v||0)/100});
-var imp=N("imp")/100,tax=pct+imp,rate=tax+N("margem")/100,ok=rate<1,pp=ok?(cpp+fix)/(1-rate):0;
-return{pct:pct,fix:fix,imp:imp,tax:tax,ok:ok,pp:pp,profit:ok?pp*N("margem")/100:0,be:tax<1?(cpp+fix)/(1-tax):0}}
+function P(m,cpp,mg){mg=mg===undefined?N("margem"):mg;var pct=0,fix=0;m.fees.forEach(function(f){if(f.t==="R$")fix+=f.v||0;else pct+=(f.v||0)/100});
+var imp=N("imp")/100,tax=pct+imp,rate=tax+mg/100,ok=rate<1,pp=ok?(cpp+fix)/(1-rate):0;
+return{pct:pct,fix:fix,imp:imp,tax:tax,ok:ok,pp:pp,profit:ok?pp*mg/100:0,be:tax<1?(cpp+fix)/(1-tax):0}}
 function drawFil(){$("fil").innerHTML=fil.map(function(f,i){return '<div class="fil"><label>Cor ou material<div class="f"><input type="text" data-i="'+i+'" data-k="n" value="'+esc(f.n)+'"></div></label><label>Preço<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-i="'+i+'" data-k="p" value="'+f.p+'"><span>R$/kg</span></div></label><label>Peso usado<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-i="'+i+'" data-k="g" value="'+f.g+'"><span>g</span></div></label>'+(fil.length>1?'<button type="button" class="rm" data-rm="'+i+'" aria-label="Remover filamento">×</button>':'<span></span>')+'</div>'}).join("")}
 function calc(){
 var q=Math.max(1,Math.round(N("qtd"))),fl=fil.map(function(f){return{n:f.n||"Filamento",g:f.g||0,p:f.p||0,c:(f.p||0)/1000*(f.g||0)}}),
@@ -186,6 +188,8 @@ var h2=rows.map(function(r){return '<tr><td><i class="dot" style="background:var
 h2+='<tr class="sum"><td colspan="2">Custo total de produção</td><td>'+R(cost)+'</td><td>'+R(cost/q)+'</td></tr>';
 if(ok){var tr=function(n,d,v){return '<tr><td><i class="dot" style="background:var(--c-tax)"></i>'+esc(n)+'</td><td>'+d+'</td><td>'+R(v*q)+'</td><td>'+R(v)+'</td></tr>'};mk.fees.forEach(function(f){h2+=f.t==="R$"?tr(f.n||"Taxa",R(f.v||0)+" por venda",f.v||0):tr(f.n||"Taxa",(f.v||0)+"% do preço",pp*(f.v||0)/100)});if(pr.imp>0)h2+=tr("Impostos",N("imp")+"% do preço",pp*pr.imp);h2+='<tr><td><i class="dot" style="background:var(--c-luc)"></i>Lucro</td><td>'+N("margem")+'% do preço</td><td>'+R(profL)+'</td><td>'+R(profL/q)+'</td></tr><tr class="big"><td colspan="2">Preço de venda</td><td>'+R(pl)+'</td><td>'+R(pp)+'</td></tr>'}
 $("tb").innerHTML=h2;
+var bm=$("mkall").checked?mk:{fees:[]},qa=Math.max(1,Math.round(N("qata"))),ra=P(bm,cost/q,N("mata")),TI=[["Revendedor",P(bm,cost/q,N("mrev")),N("mrev"),"Para quem compra e revende","",0],["Venda normal",pr,N("margem"),"Cliente final em "+(mk.n||"marketplace"),"",1],["Atacado",ra,N("mata"),"A partir de "+qa+" peças",ra.ok?"Pedido de "+qa+" peças: "+R(ra.pp*qa):"",0]];
+$("tiers-grid").innerHTML=TI.map(function(t){var r=t[1];return '<div class="tier'+(t[5]?' hl':'')+'"><h3>'+t[0]+'</h3><div class="tp">'+(r.ok?R(r.pp):"-")+'</div><small>por peça</small><small>'+esc(t[3])+'</small><small>Lucro: '+(r.ok?R(r.profit)+" por peça ("+t[2]+"%)":"-")+'</small>'+(t[4]?'<small>'+t[4]+'</small>':'')+'</div>'}).join("");
 $("tc").innerHTML=mks.map(function(m,i){var r=P(m,cost/q),d=[];m.fees.forEach(function(f){d.push(f.t==="R$"?R(f.v||0):(f.v||0)+"%")});return '<tr><td>'+(i===sel?'<i class="dot" style="background:var(--accent)"></i>':'')+esc(m.n||"Sem nome")+'</td><td>'+(d.join(" + ")||"sem taxas")+'</td><td>'+(r.ok?R(r.pp):"-")+'</td><td>'+(r.ok?R(r.profit):"-")+'</td></tr>'}).join("")}
 document.addEventListener("input",function(e){var t=e.target,d=t.dataset||{};
 if(d.i!==undefined){fil[+d.i][d.k]=d.k==="n"?t.value:(parseFloat(t.value)||0)}
