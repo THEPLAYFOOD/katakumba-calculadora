@@ -224,6 +224,8 @@ label{transition:color .2s}label:focus-within{color:var(--accent)}
 .band:nth-child(2){animation-delay:.2s}.band:nth-child(3){animation-delay:.4s}.band:nth-child(4){animation-delay:.6s}.band:nth-child(5){animation-delay:.8s}.band:nth-child(6){animation-delay:1s}.band:nth-child(7){animation-delay:1.2s}.band:nth-child(8){animation-delay:1.4s}
 .card.rv{opacity:0;transform:perspective(900px) rotateX(20deg) translateY(50px) scale(.95);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.9,.2,1)}.card.rv.vis{opacity:1;transform:none}
 }
+.trow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 40px;gap:10px;align-items:end;margin-bottom:12px}
+@media (max-width:700px){.trow{grid-template-columns:1fr 1fr}.trow .rm{grid-column:1/-1;width:100%}}
 </style>
 </head>
 <body>
@@ -290,15 +292,20 @@ var money=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}),R=fun
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var T=function(h){var m=Math.round(h*60);return Math.floor(m/60)+"h "+("0"+(m%60)).slice(-2)+"min"};
 var fil=[{n:"Filamento 1",p:110,g:85}];
-var mks=[{n:"Shopee",fees:[{n:"Comissão",t:"%",v:14},{n:"Taxa de transação",t:"%",v:2},{n:"Taxa fixa por item",t:"R$",v:3}]},{n:"Venda direta",fees:[]}],sel=0;
-try{var sm=JSON.parse(localStorage.getItem("mk3d")||"null");if(sm&&sm.length){mks=sm}}catch(e){}
-var saveMk=function(){try{localStorage.setItem("mk3d",JSON.stringify(mks))}catch(e){}};
+var mks=[{n:"Shopee",fees:[],tiers:[{de:0,ate:79.99,pct:20,fix:4},{de:80,ate:99.99,pct:14,fix:16},{de:100,ate:199.99,pct:14,fix:20},{de:200,ate:499.99,pct:14,fix:26},{de:500,ate:null,pct:14,fix:26}]},{n:"Venda direta",fees:[]}],sel=0;
+try{var sm=JSON.parse(localStorage.getItem("mk3d2")||"null");if(sm&&sm.length){mks=sm}}catch(e){}
+var saveMk=function(){try{localStorage.setItem("mk3d2",JSON.stringify(mks))}catch(e){}};
 function drawMk(){var m=mks[sel];
 $("tabs").innerHTML=mks.map(function(x,i){return '<button type="button" class="tab" id="tab'+i+'" data-tab="'+i+'" aria-pressed="'+(i===sel)+'">'+esc(x.n||"Sem nome")+'</button>'}).join("")+'<button type="button" class="btn" id="addmk">+ Novo marketplace</button>';
-$("mkedit").innerHTML='<label>Nome do marketplace<div class="f"><input type="text" data-mn="1" value="'+esc(m.n)+'"></div></label><p class="sub" style="margin:14px 0 8px">Taxas cobradas por este marketplace</p>'+(m.fees.length?'':'<p class="sub">Sem taxas: o preço não leva desconto de marketplace.</p>')+m.fees.map(function(f,j){return '<div class="fee"><label>Nome da taxa<div class="f"><input type="text" data-fj="'+j+'" data-k="n" value="'+esc(f.n)+'"></div></label><label>Valor<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-fj="'+j+'" data-k="v" value="'+f.v+'"></div></label><label>Cobra<select data-fj="'+j+'" data-k="t"><option value="%"'+(f.t==="%"?" selected":"")+'>% do preço</option><option value="R$"'+(f.t==="R$"?" selected":"")+'>R$ por venda</option></select></label><button type="button" class="rm" data-rf="'+j+'" aria-label="Remover taxa">×</button></div>'}).join("")+'<button type="button" class="btn" id="addfee">+ Adicionar taxa</button>'+(mks.length>1?'<button type="button" class="sm" id="rmmk">Excluir este marketplace</button>':'')}
+$("mkedit").innerHTML='<label>Nome do marketplace<div class="f"><input type="text" data-mn="1" value="'+esc(m.n)+'"></div></label><p class="sub" style="margin:14px 0 8px">Taxas cobradas por este marketplace</p>'+(m.fees.length?'':'<p class="sub">Sem taxas: o preço não leva desconto de marketplace.</p>')+m.fees.map(function(f,j){return '<div class="fee"><label>Nome da taxa<div class="f"><input type="text" data-fj="'+j+'" data-k="n" value="'+esc(f.n)+'"></div></label><label>Valor<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-fj="'+j+'" data-k="v" value="'+f.v+'"></div></label><label>Cobra<select data-fj="'+j+'" data-k="t"><option value="%"'+(f.t==="%"?" selected":"")+'>% do preço</option><option value="R$"'+(f.t==="R$"?" selected":"")+'>R$ por venda</option></select></label><button type="button" class="rm" data-rf="'+j+'" aria-label="Remover taxa">×</button></div>'}).join("")+'<button type="button" class="btn" id="addfee">+ Adicionar taxa</button>'+'<p class="sub" style="margin:22px 0 4px">Taxas por faixa de preço</p><p class="sub" style="margin:0 0 10px">A faixa é escolhida pelo preço de venda. Deixe vazio se este marketplace não usa faixas.</p>'+(m.tiers||[]).map(function(t,j){return '<div class="trow"><label>De (R$)<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-tj="'+j+'" data-k="de" value="'+(t.de==null?"":t.de)+'"></div></label><label>Até (R$)<div class="f"><input type="number" step="any" min="0" inputmode="decimal" placeholder="sem limite" data-tj="'+j+'" data-k="ate" value="'+(t.ate==null?"":t.ate)+'"></div></label><label>Comissão<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-tj="'+j+'" data-k="pct" value="'+(t.pct||0)+'"><span>%</span></div></label><label>Fixa por item<div class="f"><input type="number" step="any" min="0" inputmode="decimal" data-tj="'+j+'" data-k="fix" value="'+(t.fix||0)+'"><span>R$</span></div></label><button type="button" class="rm" data-rt="'+j+'" aria-label="Remover faixa">×</button></div>'}).join("")+'<button type="button" class="btn" id="addtier">+ Adicionar faixa</button>'+(mks.length>1?'<button type="button" class="sm" id="rmmk">Excluir este marketplace</button>':'')}
 function P(m,cpp,mg){mg=mg===undefined?N("margem"):mg;var pct=0,fix=0;m.fees.forEach(function(f){if(f.t==="R$")fix+=f.v||0;else pct+=(f.v||0)/100});
-var imp=N("imp")/100,tax=pct+imp,rate=tax+mg/100,ok=rate<1,pp=ok?(cpp+fix)/(1-rate):0;
-return{pct:pct,fix:fix,imp:imp,tax:tax,ok:ok,pp:pp,profit:ok?pp*mg/100:0,be:tax<1?(cpp+fix)/(1-tax):0}}
+var imp=N("imp")/100;function S(g){var best=null,T=m.tiers&&m.tiers.length?m.tiers:[{de:0,ate:null,pct:0,fix:0}];
+T.forEach(function(t,j){var pc=pct+(t.pct||0)/100,fx=fix+(t.fix||0),rt=pc+imp+g/100;if(rt>=1)return;var p=(cpp+fx)/(1-rt),de=t.de||0,c=null;
+if(p<de)c=de;else if(t.ate==null||p<=t.ate+.004)c=p;
+if(c!==null&&(best===null||c<best.pp))best={pp:c,pct:pc,fix:fx,j:j,t:m.tiers&&m.tiers.length?t:null}});return best}
+var s=S(mg),b=S(0),be=b?b.pp:0;
+if(!s)return{pct:pct,fix:fix,imp:imp,tax:pct+imp,ok:false,pp:0,profit:0,be:be,j:-1,t:null};
+return{pct:s.pct,fix:s.fix,imp:imp,tax:s.pct+imp,ok:true,pp:s.pp,profit:s.pp*(1-s.pct-imp)-s.fix-cpp,be:be,j:s.j,t:s.t}}
 var RM=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 function setNum(id,ok,v){var el=$(id);if(el._r)cancelAnimationFrame(el._r);if(!ok){el.textContent="-";el.dataset.v="";return}
 var from=parseFloat(el.dataset.v);if(!isFinite(from))from=v;el.dataset.v=v;
@@ -317,7 +324,7 @@ var L=[["Filamento",mat,"--c-mat"],["Energia",en,"--c-en"],["Desgaste da máquin
 if(ok){L.push(["Taxas e impostos",fees,"--c-tax"],["Lucro",profL,"--c-luc"])}
 var tot=L.reduce(function(a,x){return a+x[1]},0)||1;
 setNum("price",ok,pp);setNum("bprice",ok,pp);
-$("pname").textContent=($("nome").value||"Sua peça")+" ("+(mk.n||"marketplace")+")"+(q>1&&ok?", "+q+" peças = "+R(pl):"");$("warn").hidden=ok;
+$("pname").textContent=($("nome").value||"Sua peça")+" ("+(mk.n||"marketplace")+(pr.t?", faixa "+(pr.j+1):"")+")"+(q>1&&ok?", "+q+" peças = "+R(pl):"");$("warn").hidden=ok;
 setNum("s-cost",true,cost/q);setNum("s-profit",ok,profL/q);setNum("s-be",true,be);
 $("stack").innerHTML=L.map(function(x,i){return '<div class="band" data-l="'+i+'" style="flex:'+Math.max(x[1],0.0001)+' 1 0;background:var('+x[2]+')" title="'+x[0]+'"></div>'}).join("");
 $("legend").innerHTML=L.map(function(x,i){return '<div data-l="'+i+'"><i style="background:var('+x[2]+')"></i>'+x[0]+'<em>'+R(x[1]/q)+'</em><s>'+(x[1]/tot*100).toFixed(0)+'%</s></div>'}).join("");
@@ -328,21 +335,25 @@ var rows=fl.map(function(x){return[x.n,x.g.toFixed(0)+" g a "+R(x.p)+"/kg",x.c,"
 rows.push(["Energia",kwh.toFixed(2).replace(".",",")+" kWh a "+R(N("tarifa")),en,"--c-en"],["Desgaste da máquina",T(h)+" a "+R(wr)+"/h",wear,"--c-maq"],["Mão de obra",q+" x "+N("pos")+" min a "+R(N("hora"))+"/h",mo,"--c-mo"],["Embalagem",q+" x "+R(N("emb")),emb,"--c-ext"],["Outros custos","Total da impressão",out,"--c-ext"],["Reserva para falhas",N("falhas")+"% sobre material, energia e máquina",fal,"--c-fal"]);
 var h2=rows.map(function(r){return '<tr><td><i class="dot" style="background:var('+r[3]+')"></i>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+R(r[2])+'</td><td>'+R(r[2]/q)+'</td></tr>'}).join("");
 h2+='<tr class="sum"><td colspan="2">Custo total de produção</td><td>'+R(cost)+'</td><td>'+R(cost/q)+'</td></tr>';
-if(ok){var tr=function(n,d,v){return '<tr><td><i class="dot" style="background:var(--c-tax)"></i>'+esc(n)+'</td><td>'+d+'</td><td>'+R(v*q)+'</td><td>'+R(v)+'</td></tr>'};mk.fees.forEach(function(f){h2+=f.t==="R$"?tr(f.n||"Taxa",R(f.v||0)+" por venda",f.v||0):tr(f.n||"Taxa",(f.v||0)+"% do preço",pp*(f.v||0)/100)});if(pr.imp>0)h2+=tr("Impostos",N("imp")+"% do preço",pp*pr.imp);h2+='<tr><td><i class="dot" style="background:var(--c-luc)"></i>Lucro</td><td>'+N("margem")+'% do preço</td><td>'+R(profL)+'</td><td>'+R(profL/q)+'</td></tr><tr class="big"><td colspan="2">Preço de venda</td><td>'+R(pl)+'</td><td>'+R(pp)+'</td></tr>'}
+if(ok){var tr=function(n,d,v){return '<tr><td><i class="dot" style="background:var(--c-tax)"></i>'+esc(n)+'</td><td>'+d+'</td><td>'+R(v*q)+'</td><td>'+R(v)+'</td></tr>'};mk.fees.forEach(function(f){h2+=f.t==="R$"?tr(f.n||"Taxa",R(f.v||0)+" por venda",f.v||0):tr(f.n||"Taxa",(f.v||0)+"% do preço",pp*(f.v||0)/100)});if(pr.t){h2+=tr("Comissão da faixa "+(pr.j+1),(pr.t.pct||0)+"% do preço",pp*(pr.t.pct||0)/100);if(pr.t.fix)h2+=tr("Taxa fixa da faixa "+(pr.j+1),R(pr.t.fix)+" por venda",pr.t.fix)}
+if(pr.imp>0)h2+=tr("Impostos",N("imp")+"% do preço",pp*pr.imp);h2+='<tr><td><i class="dot" style="background:var(--c-luc)"></i>Lucro</td><td>'+N("margem")+'% do preço</td><td>'+R(profL)+'</td><td>'+R(profL/q)+'</td></tr><tr class="big"><td colspan="2">Preço de venda</td><td>'+R(pl)+'</td><td>'+R(pp)+'</td></tr>'}
 $("tb").innerHTML=h2;
 var bm=$("mkall").checked?mk:{fees:[]},qa=Math.max(1,Math.round(N("qata"))),ra=P(bm,cost/q,N("mata")),TI=[["Revendedor",P(bm,cost/q,N("mrev")),N("mrev"),"Para quem compra e revende","",0],["Venda normal",pr,N("margem"),"Cliente final em "+(mk.n||"marketplace"),"",1],["Atacado",ra,N("mata"),"A partir de "+qa+" peças",ra.ok?"Pedido de "+qa+" peças: "+R(ra.pp*qa):"",0]];
 TI.forEach(function(t,i){var r=t[1];$("tn"+i).innerHTML='<h3>'+t[0]+'</h3><div class="tp">'+(r.ok?R(r.pp):"-")+'</div><small>por peça</small><small>'+esc(t[3])+'</small><small>Lucro: '+(r.ok?R(r.profit)+" por peça ("+t[2]+"%)":"-")+'</small>'+(t[4]?'<small>'+t[4]+'</small>':'')});
-$("tc").innerHTML=mks.map(function(m,i){var r=P(m,cost/q),d=[];m.fees.forEach(function(f){d.push(f.t==="R$"?R(f.v||0):(f.v||0)+"%")});return '<tr><td>'+(i===sel?'<i class="dot" style="background:var(--accent)"></i>':'')+esc(m.n||"Sem nome")+'</td><td>'+(d.join(" + ")||"sem taxas")+'</td><td>'+(r.ok?R(r.pp):"-")+'</td><td>'+(r.ok?R(r.profit):"-")+'</td></tr>'}).join("")}
+$("tc").innerHTML=mks.map(function(m,i){var r=P(m,cost/q),d=[];m.fees.forEach(function(f){d.push(f.t==="R$"?R(f.v||0):(f.v||0)+"%")});if(r.t)d.push("faixa "+(r.j+1)+": "+(r.t.pct||0)+"% + "+R(r.t.fix||0));return '<tr><td>'+(i===sel?'<i class="dot" style="background:var(--accent)"></i>':'')+esc(m.n||"Sem nome")+'</td><td>'+(d.join(" + ")||"sem taxas")+'</td><td>'+(r.ok?R(r.pp):"-")+'</td><td>'+(r.ok?R(r.profit):"-")+'</td></tr>'}).join("")}
 document.addEventListener("input",function(e){var t=e.target,d=t.dataset||{};
 if(d.i!==undefined){fil[+d.i][d.k]=d.k==="n"?t.value:(parseFloat(t.value)||0)}
 else if(d.mn){mks[sel].n=t.value;var tb=$("tab"+sel);if(tb)tb.textContent=t.value||"Sem nome";saveMk()}
 else if(d.fj!==undefined){mks[sel].fees[+d.fj][d.k]=d.k==="v"?(parseFloat(t.value)||0):t.value;saveMk()}
+else if(d.tj!==undefined){mks[sel].tiers[+d.tj][d.k]=t.value===""?(d.k==="ate"?null:0):(parseFloat(t.value)||0);saveMk()}
 else if(d.cfg==="1"){try{var o={};F.forEach(function(f){if(f[6])o[f[1]]=$(f[1]).value});localStorage.setItem("cfg3d",JSON.stringify(o))}catch(x){}}
 calc()});
 document.addEventListener("click",function(e){var t=e.target,b=t.closest("[data-rm]");if(b){fil.splice(+b.dataset.rm,1);drawFil();calc();return}
 b=t.closest("[data-tab]");if(b){sel=+b.dataset.tab;drawMk();calc();return}
 b=t.closest("[data-rf]");if(b){mks[sel].fees.splice(+b.dataset.rf,1);saveMk();drawMk();calc();return}
+b=t.closest("[data-rt]");if(b){mks[sel].tiers.splice(+b.dataset.rt,1);saveMk();drawMk();calc();return}
 if(t.id==="addmk"){mks.push({n:"Marketplace "+(mks.length+1),fees:[]});sel=mks.length-1;saveMk();drawMk();calc()}
+else if(t.id==="addtier"){var ts=mks[sel].tiers=mks[sel].tiers||[],lt=ts[ts.length-1];ts.push({de:lt&&lt.ate!=null?+(lt.ate+.01).toFixed(2):0,ate:null,pct:0,fix:0});saveMk();drawMk();calc()}
 else if(t.id==="addfee"){mks[sel].fees.push({n:"Nova taxa",t:"%",v:0});saveMk();drawMk();calc()}
 else if(t.id==="rmmk"){mks.splice(sel,1);sel=0;saveMk();drawMk();calc()}});
 $("addfil").addEventListener("click",function(){fil.push({n:"Filamento "+(fil.length+1),p:fil[fil.length-1].p,g:0});drawFil();calc()});
@@ -398,7 +409,7 @@ requestAnimationFrame(frame)}
 function fxInit(){bgc=document.createElement("canvas");fxc=document.createElement("canvas");bgc.id="bgc";fxc.id="fxc";document.body.insertBefore(fxc,document.body.firstChild);document.body.insertBefore(bgc,document.body.firstChild);bx=bgc.getContext("2d");fxx=fxc.getContext("2d");
 function rs(){W=innerWidth;H=innerHeight;[bgc,fxc].forEach(function(c){c.width=W*dpr;c.height=H*dpr});bx.setTransform(dpr,0,0,dpr,0,0);fxx.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener("resize",rs);
 var n=Math.round(Math.min(46,Math.max(18,W/32)));for(var i=0;i<n;i++)SH.push(mkS());
-addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;if(e.pointerType==="mouse"&&PA.length<300){PA.push(part(mx,my,.8,0),part(mx,my,.8,0))}});
+addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY});
 requestAnimationFrame(frame)}
 if(!RM)fxInit();
 function startFx(){if(RM||!("IntersectionObserver" in window))return;var vq=0,io3=new IntersectionObserver(function(es){es.forEach(function(x){var el=x.target;if(x.isIntersecting){el.style.transitionDelay=(vq++%4)*90+"ms";el.classList.add("vis")}else{el.style.transitionDelay="0ms";el.classList.remove("vis")}})},{threshold:.08});document.querySelectorAll("main>.card").forEach(function(el){el.classList.add("rv");io3.observe(el)})}
